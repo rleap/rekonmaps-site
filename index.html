@@ -1,11 +1,216 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rekon Maps</title>
+<title>Rekon Maps. Maps for where the grid ends.</title>
+<meta name="description" content="An Android app that puts the phone’s live position on an offline topo map, on any screen that joins its hotspot. No cell service, no account. Coming soon.">
+<meta name="theme-color" content="#221C14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='22 18 64 64' fill='none'%3E%3Cpath d='M28,68 L54,56 L80,68 M36,78 L54,69 L72,78' stroke='%236B5C4A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M54,22 L69,54 L54,46.5 L39,54 Z' fill='%232C6FA8'/%3E%3C/svg%3E">
+<!-- Hanken Grotesk, copyright The Hanken Grotesk Project Authors, SIL Open Font License 1.1 (openfontlicense.org). Self-hosted Latin subset. -->
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-<p>Coming Soon</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shapes used more than once: the position arrow (the app's own geometry, pivoting on its ring) and three pins. -->
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="arrow" viewBox="-20 -20 40 40"><path d="M0-15 9.3 10.8 0 5.1-9.3 10.8Z" fill="#2C6FA8" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/><circle r="3.5" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+  <symbol id="pin" viewBox="0 0 32 42"><path d="M16 1C7.7 1 1 7.7 1 16c0 10 15 25 15 25s15-15 15-25C31 7.7 24.3 1 16 1Z" fill="#221C14" stroke="#fff" stroke-width="2"/></symbol>
+</svg>
+
+<main id="main">
+
+<section class="open">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="assets/hero-tall.webp" width="1120" height="1600">
+    <img src="assets/hero-1920.webp" srcset="assets/hero-1200.webp 1200w, assets/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1280" fetchpriority="high" alt="A gravel road bends out of sight between tall dark conifers, with mist in the gap ahead.">
+  </picture>
+  <header class="wrap top">
+    <p class="brand"><svg viewBox="22 18 64 64" fill="none" aria-hidden="true"><path d="M28,68 L54,56 L80,68" stroke="#A89A86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36,78 L54,69 L72,78" stroke="#A89A86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M54,22 L69,54 L54,46.5 L39,54 Z" fill="#7FB8E8"/></svg> Rekon Maps</p>
+    <nav aria-label="On this page"><a href="#setup">Set it up</a><a href="#need">What you need</a><a href="#questions">Questions</a></nav>
+  </header>
+  <div class="wrap open-words">
+    <h1>Maps for <br>where the <br>grid ends.</h1>
+    <div class="lede">
+      <p>Rekon is an Android app that puts your phone’s live position on an offline topo map, on the tablet beside you.</p>
+      <p class="soon">Coming soon</p>
+    </div>
+  </div>
+</section>
+
+<section class="demo wrap" id="demo" style="--x:1555;--y:1177.2;--r:72" aria-labelledby="demo-h">
+  <h2 id="demo-h"><span>Your phone has&nbsp;GPS. </span><span>Your tablet can borrow&nbsp;it.</span></h2>
+  <div class="unit phone-unit">
+    <div class="phone">
+      <div class="screen" data-screen="phone" role="img" aria-label="A phone. A topographic map, close in, centered on the position arrow on Red River Road.">
+        <div class="sheet"><img src="assets/elk-city.webp" width="2798" height="2207" alt="" draggable="false"></div>
+        <i class="at" style="--px:1540;--py:763"><svg class="pin"><use href="#pin"/><path d="M16 8.5c3 4 5 6.3 5 9a5 5 0 0 1-10 0c0-2.7 2-5 5-9Z"/></svg></i>
+        <i class="at" style="--px:1860;--py:755"><svg class="pin"><use href="#pin"/><path d="M10 9.5v13m12-13v13M10 12.5h12M10 19.5h12M10.5 19 21.5 13"/></svg></i>
+        <i class="at" style="--px:1950;--py:1345"><svg class="pin"><use href="#pin"/><path d="M16 9.5 9.5 21h13ZM16 16v5"/></svg></i>
+        <i class="at me"><svg><use href="#arrow"/></svg></i>
+      </div>
+    </div>
+    <p class="wire"><span>hotspot</span></p>
+  </div>
+  <div class="unit tablet-unit">
+    <div class="tablet">
+      <div class="screen" data-screen="tablet" role="img" aria-label="A tablet. The same map, wider, with the same position arrow and three waypoints: water, a gate and a camp.">
+        <div class="sheet"><img src="assets/elk-city.webp" width="2798" height="2207" alt="" draggable="false"></div>
+        <i class="at" style="--px:1540;--py:763"><svg class="pin"><use href="#pin"/><path d="M16 8.5c3 4 5 6.3 5 9a5 5 0 0 1-10 0c0-2.7 2-5 5-9Z"/></svg></i>
+        <i class="at" style="--px:1860;--py:755"><svg class="pin"><use href="#pin"/><path d="M10 9.5v13m12-13v13M10 12.5h12M10 19.5h12M10.5 19 21.5 13"/></svg></i>
+        <i class="at" style="--px:1950;--py:1345"><svg class="pin"><use href="#pin"/><path d="M16 9.5 9.5 21h13ZM16 16v5"/></svg></i>
+        <i class="at me"><svg><use href="#arrow"/></svg></i>
+      </div>
+    </div>
+  </div>
+  <p class="read read-phone"><b>Phone sends</b> <span class="coord" data-coord><span>45.80040,</span> <span>-115.41865</span></span></p>
+  <p class="read read-tablet"><b>Tablet shows</b> <span class="coord" data-coord><span>45.80040,</span> <span>-115.41865</span></span><small>Demo position on a USGS sheet.</small></p>
+
+  <div class="cell" hidden data-js>
+    <button type="button" role="switch" aria-checked="true" id="cell" aria-describedby="cellsay">
+      <svg class="bars" viewBox="0 0 24 20" aria-hidden="true"><rect x="1" y="14" width="4" height="5"/><rect x="7" y="10" width="4" height="9"/><rect x="13" y="6" width="4" height="13"/><rect x="19" y="1" width="4" height="18"/></svg>
+      <span>Cell service</span><i class="knob" aria-hidden="true"></i>
+    </button>
+    <p id="cellsay" role="status">On. Rekon is not using it.</p>
+  </div>
+  <div class="drive" hidden data-js>
+    <p><label for="road">Move the phone along Red River Road</label> <small>Or drag the arrow on either map.</small></p>
+    <input id="road" type="range" min="0" max="1000" step="1" value="500">
+  </div>
+</section>
+
+<section class="drivers">
+  <div class="shot">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/truck-sq.webp" width="900" height="900">
+      <img src="assets/truck-1920.webp" srcset="assets/truck-1200.webp 1200w, assets/truck-1920.webp 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="A dark 4x4 with its headlights on comes down a long dirt road that winds back through forest into fog.">
+    </picture>
+    <div class="wrap words">
+      <h2>Pavement ends</h2>
+      <p>On a backroad, the map belongs on the bigger screen. The arrow is you, and the map can follow. Keep north up, or turn it so your way ahead is up.</p>
+    </div>
+  </div>
+  <div class="wrap setup" id="setup">
+    <h3>Set it up in three steps</h3>
+    <ol>
+      <li><h4>Turn on the phone’s hotspot</h4><p>It works in airplane mode.</p></li>
+      <li><h4>Start the server in Rekon</h4><p>The phone shows a QR code and a link.</p></li>
+      <li><h4>Join the hotspot, open the link</h4><p>Do this on the other device. Nothing to install there.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="crews">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/mist-tall.webp" width="900" height="1125">
+    <img src="assets/mist-1920.webp" srcset="assets/mist-1200.webp 1200w, assets/mist-1920.webp 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="Dark conifers on a steep slope, half hidden by drifting mist.">
+  </picture>
+  <div class="wrap crews-in">
+    <div>
+      <h2>One position, read out the same</h2>
+      <p>For fire and search work, every screen that joins shows the same position. Mark a hazard, a gate or water, with a note and a photo.</p>
+    </div>
+    <dl aria-label="The demo position in five coordinate formats">
+      <div class="big"><dt>UTM</dt><dd>11T 622886 5073087</dd></div>
+      <div class="big"><dt>MGRS</dt><dd>11T PL 22886 73086</dd></div>
+      <div><dt>Decimal degrees</dt><dd>45.80040, -115.41865</dd></div>
+      <div><dt>Decimal minutes</dt><dd>45°48.024'N, 115°25.119'W</dd></div>
+      <div><dt>DMS</dt><dd>45°48'01.43"N, 115°25'07.15"W</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="hunters">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/hunting-sq.webp" width="900" height="900">
+    <img src="assets/hunting-1200.webp" width="1200" height="800" loading="lazy" alt="A bull elk stands in sagebrush in the last warm light, with dark timber behind.">
+  </picture>
+  <div class="hunters-in">
+    <h2>Camp is that way</h2>
+    <p>For a hunt, mark camp in the morning. Read its bearing and distance from wherever the day ends. Set an alert for when you are 50, 100, 250 or 500&nbsp;ft out.</p>
+    <figure>
+      <img src="assets/crop-position.webp" width="1240" height="720" loading="lazy" alt="The app’s map: the blue position arrow on Red River Road, and an orange camp pin to the southeast across the river.">
+      <figcaption>From this demo position, camp bears 113° at 0.44&nbsp;mi.</figcaption>
+    </figure>
+    <p>The phone records a track with its screen off. Take it out as GPX. Bring in GPX, KML and KMZ.</p>
+  </div>
+</section>
+
+<section class="dusk" aria-labelledby="dusk-h">
+  <div class="shot valley">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/valley-sq.webp" width="900" height="1112">
+      <img src="assets/valley-1920.webp" width="1920" height="1186" loading="lazy" alt="Low gold light over a hazy valley, with a stand of dark conifers in front.">
+    </picture>
+    <div class="wrap words">
+      <h2 id="dusk-h">Sunset needs no network</h2>
+      <p>The map can go dark at sunset. The time is worked out from the phone’s own fix.</p>
+    </div>
+  </div>
+  <div class="wrap dusk-in">
+    <figure>
+      <div class="tablet compare" id="compare" style="--cut:62">
+        <div class="stack">
+          <img src="assets/tablet-light.webp" width="1800" height="1251" loading="lazy" alt="The app’s map page on a tablet in light mode.">
+          <img class="dark" src="assets/tablet-dark.webp" width="1800" height="1251" loading="lazy" alt="The same page in dark mode: buttons near black, the map dimmed.">
+          <input type="range" min="0" max="100" step="1" value="62" aria-label="Move the divider between day and night" hidden data-js>
+          <span class="cut" aria-hidden="true"><svg viewBox="0 0 24 24" hidden data-js><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+      </div>
+      <figcaption>The real page, day and night. Drag the line.</figcaption>
+    </figure>
+    <ul>
+      <li>Measure along a line, or the area of a shape.</li>
+      <li>Waypoints keep a name, a note, a symbol and photos.</li>
+      <li>True north or magnetic.</li>
+      <li>Feet and miles, or metres and kilometres.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="need wrap" id="need">
+  <h2>What you need</h2>
+  <dl>
+    <div><dt>An Android phone</dt><dd>Android 10 or newer, with GPS and a hotspot.</dd></div>
+    <div><dt>A second screen</dt><dd>Any device with a modern browser. Tested on an iPad in Safari.</dd></div>
+    <div><dt>Map sheets</dt><dd>Not included. USGS US Topo sheets are free from the National&nbsp;Map.</dd></div>
+    <div><dt>A computer, beforehand</dt><dd>It turns a PDF sheet into a map file. The phone cannot do this step.</dd></div>
+  </dl>
+</section>
+
+<section class="ask" id="questions">
+  <div class="wrap">
+    <h2>Questions, mostly answered no</h2>
+    <dl>
+      <div><dt>Does the tablet need GPS?</dt><dd><strong>No.</strong> The position comes from the phone.</dd></div>
+      <div><dt>Does it need cell service?</dt><dd><strong>No.</strong> The hotspot is only a link between your devices.</dd></div>
+      <div><dt>Do I need an account?</dt><dd><strong>No.</strong> No sign-in and no internet either.</dd></div>
+      <div><dt>Is there an iPhone app?</dt><dd><strong>No.</strong> The phone running Rekon must be Android. An iPad or iPhone can be the second screen.</dd></div>
+      <div><dt>Does it give turn-by-turn directions?</dt><dd><strong>No.</strong> A topo sheet has no road network to route over.</dd></div>
+      <div><dt>Can anyone else see where I am?</dt><dd><strong>Yes.</strong> Anyone who has the link and is on the hotspot. They also see your waypoints, photos and tracks, and can change your waypoints. “Make a new link” cuts off old ones.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="shot stars">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="assets/night-tall.webp" width="1000" height="1455">
+    <img src="assets/night-1920.webp" width="1920" height="1281" loading="lazy" alt="Stars over a dark road, with headlights lighting the pines at the bend.">
+  </picture>
+  <div class="wrap words">
+    <h2>No service.<br>None needed.</h2>
+    <p class="soon">Coming soon</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="brand"><svg viewBox="22 18 64 64" fill="none" aria-hidden="true"><path d="M28,68 L54,56 L80,68" stroke="#A89A86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36,78 L54,69 L72,78" stroke="#A89A86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M54,22 L69,54 L54,46.5 L39,54 Z" fill="#7FB8E8"/></svg> Rekon Maps</p>
+    <p>Maps for where the grid ends.</p>
+  </div>
+</footer>
 </body>
 </html>
