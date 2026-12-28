@@ -214,9 +214,48 @@ h2{font-size:clamp(34px,4vw,54px)}
 .stars h2{font-size:clamp(54px,9.4vw,148px);line-height:.9;letter-spacing:-.045em}
 .stars .soon{margin-top:24px;font-size:clamp(22px,2.2vw,32px)}
 footer{background:var(--night,#0b0d0c);color:#A89A86}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding-block:28px}
+footer .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 32px;padding-block:28px}
 footer p{font-size:17px}
 footer .brand{font-size:21px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 28px}
+footer nav a{display:flex;align-items:center;min-height:44px;color:inherit;font-size:17px;text-underline-offset:4px}
+footer nav a:hover{color:#fff}
+footer :focus-visible{outline-color:#fff}
+
+/* ---- reading pages: privacy, terms, notices, support ----
+   Paper, not a photograph. .doc-top and .doc undo the home page's white brand and poster-size headings. */
+.doc-top{border-bottom:1px solid var(--line)}
+.doc-top .brand{width:fit-content;min-height:72px;color:var(--ink);text-decoration:none}
+.doc{display:grid;grid-template-columns:minmax(0,36em) 15em;column-gap:clamp(64px,8vw,128px);padding-block:clamp(36px,5vw,72px) clamp(56px,7vw,104px)}
+.doc a{color:var(--you);text-underline-offset:3px}
+.doc a:hover{color:#1F5280}
+.doc h1{font-size:clamp(36px,4.4vw,54px);line-height:1.04;letter-spacing:-.032em}
+.doc h2{font-size:clamp(24px,2.2vw,28px);line-height:1.2;letter-spacing:-.02em;margin-top:52px;scroll-margin-top:24px}
+.doc h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin-top:32px;scroll-margin-top:24px}
+.doc p,.doc ul{margin-top:14px}
+.doc h2+p,.doc h3+p{margin-top:10px}
+.doc .text>h2:first-child{margin-top:44px}
+.doc ul{padding-left:1.2em}
+.doc li{margin-top:7px}
+.doc li::marker{color:var(--muted)}
+.doc .date{color:var(--muted)}
+.doc .intro,.doc .text{grid-column:1;min-width:0}
+.doc .toc{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:32px;font-size:16px}
+.doc .toc h2{margin:0;font-size:16px;letter-spacing:0}
+.doc .toc ul{margin-top:6px;padding:0;list-style:none}
+.doc .toc li{margin:0}
+.doc .toc a{display:block;padding:5px 0;line-height:1.35}
+.doc .weight{margin-top:16px;padding-block:16px;border-block:2px solid var(--ink);font-weight:600}
+.doc .weight p:first-child{margin-top:0}
+.doc details{margin-top:12px;border-block:1px solid var(--line)}
+.doc summary{padding-block:10px;font-weight:600;cursor:pointer}
+.doc pre{padding-block:4px 20px;font:13px/1.55 var(--mono);color:var(--slate);white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:1099px){
+  .doc{display:block}
+  .doc>*{max-width:648px}
+  .doc .toc{position:static;margin-top:36px;padding-block:18px 12px;border-block:1px solid var(--line)}
+  .doc .toc a{padding-block:10px}
+}
 
 @media (max-width:1099px){
   :root{--lap:min(19svh,13vw)}
@@ -247,6 +286,8 @@ footer .brand{font-size:21px}
 }
 @media (max-width:700px){
   :root{--lap:15svh}
+  footer .wrap{grid-template-columns:1fr}
+  footer nav{column-gap:20px}
   body{font-size:17px}
   .top{height:60px}
   .open{height:82svh;min-height:560px}
