@@ -36,7 +36,7 @@
   <ul>
     <li>There is no account, no advertising, and no analytics or tracking code. There is no developer server.</li>
     <li>The developer does not receive your location, waypoints, tracks, photos or maps.</li>
-    <li>Data can leave the phone in three ways: through the link you share with another screen, when you open directions in Google Maps, and when you export, back up, copy or share something.</li>
+    <li>Data can leave the phone in four ways: through the link you share with another screen, when you download a map from a web link, when you open directions in Google Maps, and when you export, back up, copy or share something.</li>
     <li>Anyone who has your link and is on the same network can see where you are and where you have been.</li>
   </ul>
 </div>
@@ -96,10 +96,10 @@
   <li><strong>Notifications.</strong> To show that one of those is running, and that you have arrived.</li>
   <li><strong>Wake lock.</strong> To keep the phone from sleeping while one of those is running.</li>
   <li><strong>Vibrate.</strong> For the arrival alert.</li>
-  <li><strong>Internet.</strong> Android requires this to serve the map page on your own network.</li>
+  <li><strong>Internet.</strong> Android requires this to serve the map page on your own network. The app also uses it to download a map when you give it a web link.</li>
   <li><strong>Local network access.</strong> On Android 17 and newer, to let the second screen reach the phone. Android calls it “Nearby devices”.</li>
 </ul>
-<p>There is no camera permission. The phone’s own camera app takes the picture and hands it over. There is no storage permission either. You choose each file in Android’s file picker.</p>
+<p>There is no camera permission. The phone’s own camera app takes the picture and hands it over. A picture of a QR code is read on the phone and then deleted. There is no storage permission either. You choose each file in Android’s file picker.</p>
 
 <h2 id="leaves">How data leaves the phone</h2>
 <h3>The link to your map page</h3>
@@ -113,6 +113,9 @@
 </ul>
 <p>The app answers only devices with private network addresses. The page uses plain HTTP, and the app does not encrypt it. Someone else on the same network may be able to read what is sent, including the link.</p>
 <p>The link stays the same each time you start the server. To cut off every old link, tap “Make a new link” on the Server screen while the server is running. Stopping the server ends all access until you start it again.</p>
+<h3>Downloading a map</h3>
+<p>You can give the app a web link to a map: type it, scan a QR code, or tap a link that opens in Rekon. The app contacts that website only when you tap Download. It accepts secure (https) links only.</p>
+<p>The website sees your internet address, the link, and that the request came from Rekon, as it would with any browser. It may send the app on to another website that holds the file. Your location, waypoints, tracks, photos and other maps are not sent. The website’s own privacy policy applies.</p>
 <h3>Directions in Google Maps</h3>
 <p>When you open directions, from the phone or from the second screen, the position of the waypoint you chose is sent to Google Maps. From then on <a href="https://policies.google.com/privacy">Google’s privacy policy</a> applies.</p>
 <h3>Files and links you send</h3>
