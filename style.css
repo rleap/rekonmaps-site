@@ -263,8 +263,12 @@ footer :focus-visible{outline-color:#fff}
 
 @media (max-width:1099px){
   :root{--lap:min(19svh,13vw)}
-  .top nav{display:none}
-  .demo{--tw:min(calc((100vw - 2*var(--pad))*.69),calc((100svh - 330px)*1.439))}
+  /* the menu now lies across the pale mist, where its own shade shows as a smudge: shade the whole top edge instead */
+  header nav::before{content:none}
+  .top{isolation:isolate}
+  .top::before{content:"";position:absolute;inset:0 0 -140px;z-index:-1;background:linear-gradient(rgb(12 16 11/.72) 40%,rgb(12 16 11/0))}
+  /* 330px is the least height the tablet is let shrink to, as above; a phone on its side is shorter than the sum allows for. */
+  .demo{--tw:min(calc((100vw - 2*var(--pad))*.69),calc(max(330px,100svh - 330px)*1.439))}
   .demo .phone{width:calc(var(--tw)*.32)}
   .demo h2{white-space:normal;font-size:clamp(30px,4.3vw,42px)}
   .demo h2 span:first-child{max-width:6em}
@@ -335,5 +339,15 @@ footer :focus-visible{outline-color:#fff}
   .ask dl{display:block}
   .ask dl div{padding:20px 0;border-top:1px solid var(--line)}
   .stars{height:88svh}
+}
+/* narrow phones: the menu takes a row of its own under the name */
+@media (max-width:540px){
+  .top{height:auto;flex-wrap:wrap}
+  .top .brand{height:60px}
+  .top nav{width:100%;justify-content:space-between;gap:0 12px}
+}
+/* a phone on its side: the opening fits the screen, so the words are not below it */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  .open{min-height:340px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

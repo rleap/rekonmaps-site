@@ -43,6 +43,7 @@
   }
 
   /* --- slider --- */
+  slider.addEventListener('pointerdown', stop);
   slider.addEventListener('input', function () { stop(); go(slider.value / 1000 * len); });
   slider.addEventListener('keydown', function (e) {
     var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
@@ -111,24 +112,27 @@
   cut.addEventListener('input', function () { compare.style.setProperty('--cut', cut.value); });
   compare.style.setProperty('--cut', cut.value); // a reload may restore an earlier value
 
-  /* --- opening: one short drive up to the still position, then nothing moves by itself --- */
-  var raf = 0;
-  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  /* --- opening: one short drive up to the still position once the tablet is in view, then nothing moves by itself --- */
+  var raf = 0, watch;
+  function stop() { cancelAnimationFrame(raf); raf = 0; if (watch) watch.disconnect(); }
   // The road runs steadily east until well past here, so halving finds it.
   var lo = 0, rest = len / 2, hi = len;
   for (var n = 0; n < 16; n++) { if (path.getPointAtLength(rest).x < REST) lo = rest; else hi = rest; rest = (lo + hi) / 2; }
-  go(rest);
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && scrollY < 100) {
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     var t0 = 0, start = rest - 620;
     dir = 1; turn = start; // it starts by driving up-road, not by turning round
-    addEventListener('pointerdown', stop, { once: true, capture: true });
-    addEventListener('keydown', stop, { once: true, capture: true });
-    addEventListener('wheel', stop, { once: true, passive: true });
-    raf = requestAnimationFrame(function tick(t) {
-      t0 = t0 || t;
-      var f = Math.min(1, (t - t0) / 1800);
-      go(start + (rest - start) * (1 - Math.pow(1 - f, 3)));
-      raf = f < 1 ? requestAnimationFrame(tick) : 0;
-    });
-  }
+    go(start);
+    // Six tenths of the tablet: by then both arrows are on the screen, not only the tablet's.
+    watch = new IntersectionObserver(function (seen) {
+      if (!seen.some(function (s) { return s.isIntersecting; })) return;
+      watch.disconnect();
+      raf = requestAnimationFrame(function tick(t) {
+        t0 = t0 || t;
+        var f = Math.min(1, (t - t0) / 1800);
+        go(start + (rest - start) * (1 - Math.pow(1 - f, 3)));
+        raf = f < 1 ? requestAnimationFrame(tick) : 0;
+      });
+    }, { threshold: 0.6 });
+    watch.observe(document.querySelector('.tablet .screen'));
+  } else go(rest);
 })();
